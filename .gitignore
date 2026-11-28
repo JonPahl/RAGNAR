@@ -66,6 +66,8 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 qdrant_storage/
+.localpilot/
+.sonarqube/
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt

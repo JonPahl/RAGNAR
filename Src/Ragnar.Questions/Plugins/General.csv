@@ -20,4 +20,4 @@
 "0","How do I refactor appsettings.json to allow distinct configuration for 'FileLoadOptions','ApplicationOptions' to be easy switched by using different files.","app_rework",Refactor
 "0","How do I replace the current stage timing with a custom middleware to time how long each stage takes to execute?","TimeMiddle",Other
 "0","How do I create a custom exceptions middleware for the pipeline to capture an log them?","ExMiddle",Other
-"1","Are their other refactored custom middleware I should implement??","OtherMiddle",Testing
+"0","Are their other refactored custom middleware I should implement??","OtherMiddle",General

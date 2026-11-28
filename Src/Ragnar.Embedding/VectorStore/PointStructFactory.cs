@@ -1,8 +1,6 @@
 ﻿namespace Ragnar.Embedding.VectorStore;
 
-/// <summary>
-/// Builds Qdrant PointStruct instances from embedding vectors and code documents.
-/// </summary>
+/// <summary>Builds Qdrant PointStruct instances from embedding vectors and code documents.</summary>
 /// <example><![CDATA[var pts = factory.BuildPointStructs(id, vec, doc);]]></example>
 public class PointStructFactory : IQdrantPointFactory
 {

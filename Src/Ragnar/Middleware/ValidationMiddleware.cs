@@ -27,6 +27,10 @@ public sealed class ValidationMiddleware<TContext>(
         CancellationToken cancellationToken)
         where TCtx : class
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        Guard.Against.Null(context);
+        Guard.Against.Null(next);
+
         return context is TContext typed && !preCondition(typed)
             ? throw new PipelineStageException(context.Stage.Name,
                 new InvalidOperationException(failureMessage))

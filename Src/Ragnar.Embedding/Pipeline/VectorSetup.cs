@@ -33,11 +33,14 @@ public class VectorSetup(
 
         if (!collectionExists)
         {
+            await vectorStoreBuilder.CreateAsync(cancellationToken).ConfigureAwait(false);
             writer.MarkupLine(" ☑  Collection Created ", new Style(Color.Green));
             logger.LogInformation("Collection Created.");
         }
-
-        writer.MarkupLine(" ☑  Collection Exists", new Style(Color.Green));
-        logger.LogInformation("Collection Exists.");
+        else
+        {
+            writer.MarkupLine(" ☑  Collection Exists", new Style(Color.Green));
+            logger.LogInformation("Collection Exists.");
+        }
     }
 }

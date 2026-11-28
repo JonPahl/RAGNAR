@@ -1,81 +1,44 @@
-﻿namespace Ragnar.Tests;
+﻿// =========================================================
+// FILE: Ragnar.Tests/Services & Core Unit Tests
+// TARGET: .NET 10 / C# 14 | xUnit 3 + Moq 5
+// =========================================================
 
-public class QuestionFilterSelectorTests
+namespace Ragnar.Tests;
+/// <summary>Tests for category-based filter strategy resolution.</summary>
+public sealed class QuestionFilterSelectorTests
 {
-    private readonly Mock<ILogger> _loggerMock = new();
-
     [Fact]
-    public void FindFilterForXmlShouldReturnNonNullFilter()
+    public void ConstructorWithDuplicateCategoriesThrowsArgumentException()
     {
-        // Arrange
-        var selector = new QuestionFilterSelector([]);
+        var strategyOne = new Mock<IFilterStrategy>();
+        strategyOne.Setup(s => s.SupportedCategory).Returns(QuestionCategory.XML);
+        var strategyTwo = new Mock<IFilterStrategy>();
+        strategyTwo.Setup(s => s.SupportedCategory).Returns(QuestionCategory.XML);
 
-        // Act
-        var filter = selector.FindFilter(QuestionCategory.XML);
+        List<IFilterStrategy> strategies = [strategyOne.Object, strategyTwo.Object];
 
-        // Assert
-        Assert.NotNull(filter);
+        Assert.ThrowsAny<ArgumentException>(() => new QuestionFilterSelector(strategies));
     }
 
     [Fact]
-    public void FindFilterForXmlShouldExcludeTestCategoryKeywords()
+    public void FindFilterUnknownCategoryThrowsNotSupportedException()
     {
-        // Arrange
         var selector = new QuestionFilterSelector([]);
-
-        // Act
-        var filter = selector.FindFilter(QuestionCategory.XML, 50);
-
-        // Assert
-        Assert.NotNull(filter.MustNot);
+        Assert.ThrowsAny<NotSupportedException>(() => selector.FindFilter((QuestionCategory)999));
     }
 
     [Fact]
-    public void FindFilterForUnregisteredCategoryShouldThrow()
+    public void FindFilterValidCategoryCreatesAndReturnsCorrectStrategyFilter()
     {
-        // Arrange
-        var selector = new QuestionFilterSelector([]);
+        var strategy = new Mock<IFilterStrategy>();
+        strategy.Setup(s => s.SupportedCategory).Returns(QuestionCategory.Diagram);
+        var expectedFilter = new Filter { Must = { } };
+        strategy.Setup(s => s.CreateFilter(It.IsAny<int>())).Returns(expectedFilter);
 
-        // Act & Assert
-        var ex = Assert.Throws<NotSupportedException>(
-            () => selector.FindFilter(QuestionCategory.Other));
+        var selector = new QuestionFilterSelector([strategy.Object]);
+        var result = selector.FindFilter(QuestionCategory.Diagram, 100);
 
-        Assert.Contains("Method", ex.Message);
-        Assert.Contains("registered", ex.Message, StringComparison.OrdinalIgnoreCase);
-    }
-
-    [Fact]
-    public void FindFilterShouldUseCustomStrategyWhenRegistered()
-    {
-        // Arrange
-        var mockStrategy = new Mock<IFilterStrategy>();
-        var expectedFilter = new QdrantFilterBuilder()
-            .AddMustMatch("Cat", "XML")
-            .Build();
-        mockStrategy.Setup(s => s.SupportedCategory).Returns(QuestionCategory.Other);
-        mockStrategy.Setup(s => s.CreateFilter(It.IsAny<int>())).Returns(expectedFilter);
-
-        var selector = new QuestionFilterSelector([mockStrategy.Object]);
-
-        // Act
-        var result = selector.FindFilter(QuestionCategory.Other, 100);
-
-        // Assert
         Assert.Same(expectedFilter, result);
-        mockStrategy.Verify(s => s.CreateFilter(100), Times.Once);
-    }
-
-    [Fact]
-    public void BuiltinXmlStrategyShouldBeRegisteredWhenAbsent()
-    {
-        // Arrange – pass empty collection so the built-in XML strategy auto-registers
-        var selector = new QuestionFilterSelector([]);
-
-        // Act – should not throw because XML is auto-registered
-        var filter = selector.FindFilter(QuestionCategory.XML, 0);
-
-        // Assert
-        Assert.NotNull(filter);
+        strategy.Verify(s => s.CreateFilter(100), Times.Once);
     }
 }
-

@@ -1,18 +1,13 @@
 ﻿namespace Ragnar.OutputResponse;
 
-// TODO Rewrite save to use the following item.
-// var details = new ResponseRecord()
-
-/// <summary>
-/// Writes a summarized RAG response to disk as a Markdown file.
-/// </summary>
+/// <summary> Writes a summarized RAG response to disk as a Markdown file. </summary>
 /// <example><![CDATA[var path = await responseWriter.WriteResponseAsync(record, ct);]]>
 /// </example>
 public class SummarizeSaveResponse : IResponseWriter
 {
-
     private const string _template = "# RAG Response Summary\n\n{0}\n\nGenerated: {1}";
 
+    /// <summary>Cached directory path for saving generated summaries.</summary>
     private string? _responseDir;
 
     /// <summary>

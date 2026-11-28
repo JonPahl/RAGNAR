@@ -10,7 +10,6 @@ public sealed class RagPipelineRunner(
         ILogger log,
         IApplicationHeader header,
         IFileDiscoveryService fileService,
-        // IEmbeddingService embedService,
         IOutputWriter writer,
         IQdrantClient qdrantClient,
         IOptions<RagnarConfig> options,
@@ -37,6 +36,7 @@ public sealed class RagPipelineRunner(
     private readonly PipelineBuilder<QuestionPipelineContext> _questionPipelineRunner = new PipelineBuilder<QuestionPipelineContext>(log)
         .UseMiddleware(new ExceptionHandlingMiddleware(log).Invoke)
         .UseMiddleware(new StageTimingMiddleware(log).Invoke)
+        .UseMiddleware(new StructuredTelemetryMiddleware("Ragnar.QuestionPipeline").Invoke)
         .UseMiddleware(new RetryMiddleware(log).Invoke)
         .UseMiddleware(new ProgressMiddleware(writer).Invoke)
         .AddStage(new QuestionLoadStage(questionSource,

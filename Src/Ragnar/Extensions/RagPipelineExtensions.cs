@@ -37,6 +37,7 @@ public static class RagPipelineExtensions
         /// <returns>Updated service collection.</returns>
         public IServiceCollection RegisterOptions(HostBuilderContext context)
         {
+            Guard.Against.Null(context);
             services.AddValidatorsFromAssemblyContaining<RagnarConfig>();
 
             // Register all services once

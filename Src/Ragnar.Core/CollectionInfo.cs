@@ -17,7 +17,7 @@ public sealed record CollectionInfo
     public required int VectorsCount { get; init; }
 
     /// <summary>Current operational status of the collection (e.g. "green").</summary>
-    /// <example><![CDATA[string s = info.Status; // "green"]]></example>
+    /// <example><![CDATA[string s = info.Status;]]></example>
     public required string Status { get; init; }
 }
 

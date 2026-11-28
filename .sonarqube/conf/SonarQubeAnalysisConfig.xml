@@ -157,12 +157,15 @@
     <Property Name="sonar.updatecenter.url">https://downloads.sonarsource.com/sonarqube/update/update-center.properties</Property>
     <Property Name="sonar.core.id">243B8A4D-AZ2H5J7mChPbr8RsTGrT</Property>
     <Property Name="sonar.core.startTime">11/20/2026 7:07:47 AM</Property>
+    <Property Name="sonar.cs.xunit.reportsPaths">coverage.xml</Property>
     <Property Name="sonar.exclusions">**/bin/**,**/obj/**</Property>
   </ServerSettings>
   <LocalSettings>
+    <Property Name="sonar.verbose">true</Property>
     <Property Name="sonar.host.url">http://localhost:9000</Property>
+    <Property Name="sonar.coverage.exclusions">**/bin/**/*.html, **/obj/**, **/*Tests/** </Property>
     <Property Name="sonar.cs.vscoveragexml.reportsPaths">coverage.xml</Property>
-    <Property Name="sonar.exclusions">**/bin/**,  **/obj/**,coverage.xml</Property>
+    <Property Name="sonar.exclusions">**/bin/**, **/obj/**, **/.vs/** ,coverage.xml</Property>
   </LocalSettings>
   <ScannerOptsSettings />
   <AnalyzersSettings>

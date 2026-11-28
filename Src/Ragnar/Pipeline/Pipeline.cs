@@ -13,6 +13,9 @@ public sealed class Pipeline<TContext>(
     /// <returns>The same context with any stage-produced mutations applied.</returns>
     public async Task<TContext> ExecuteAsync(TContext context, CancellationToken ct)
     {
+        ct.ThrowIfCancellationRequested();
+        Guard.Against.Null(context);
+
         var totalSw = Stopwatch.StartNew();
 
         for (var i = 0; i < stages.Count; i++)

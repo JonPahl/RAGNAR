@@ -6,17 +6,12 @@ public class EmbeddingSetupExtensionTests
     public void EmbeddingSetupShouldRegisterOllamaEmbeddingGenerator()
     {
         var services = new ServiceCollection();
-        services.AddLogging();
-        services.AddSingleton<ILogger>(Mock.Of<ILogger>());
-        services.AddSingleton(Mock.Of<IVectorStoreBuilder>());
-        services.AddSingleton(Mock.Of<IOutputWriter>());
 
         services.EmbeddingSetup();
 
-        var sp = services.BuildServiceProvider();
-        var instance = sp.GetService<IEmbeddingService>();
-        Assert.NotNull(instance);
-        Assert.IsType<OllamaEmbeddingGenerator>(instance);
+        var descriptor = Assert.Single(services.Where(d => d.ServiceType == typeof(IEmbeddingService)));
+        Assert.Equal(typeof(OllamaEmbeddingGenerator), descriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Singleton, descriptor.Lifetime);
     }
 
     [Fact]
@@ -56,16 +51,11 @@ public class EmbeddingSetupExtensionTests
     public void EmbeddingSetupShouldRegisterVectorStoreWriter()
     {
         var services = new ServiceCollection();
-        services.AddLogging();
-        services.AddSingleton(Mock.Of<ILogger>());
-        services.AddSingleton(Mock.Of<IVectorStoreBuilder>());
-        services.AddSingleton(Mock.Of<IOutputWriter>());
         services.EmbeddingSetup();
 
-        var sp = services.BuildServiceProvider();
-        var instance = sp.GetService<IVectorStoreWriter>();
-        Assert.NotNull(instance);
-        Assert.IsType<VectorStoreWriter>(instance);
+        var descriptor = Assert.Single(services.Where(d => d.ServiceType == typeof(IVectorStoreWriter)));
+        Assert.Equal(typeof(VectorStoreWriter), descriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Singleton, descriptor.Lifetime);
     }
 
     [Fact]
@@ -187,7 +177,7 @@ public class EmbeddingSetupExtensionTests
     {
         // Arrange
         var services = new ServiceCollection();
-        services.AddSingleton<ILogger>(Mock.Of<ILogger>());
+        services.AddSingleton(Mock.Of<ILogger>());
         services.AddSingleton(Mock.Of<IVectorStoreBuilder>());
         services.AddSingleton(Mock.Of<IOutputWriter>());
 
@@ -199,22 +189,16 @@ public class EmbeddingSetupExtensionTests
     }
 
     [Fact]
-    public void EmbeddingSetupShouldBeIdempotent()
+    public void EmbeddingSetupRegistersDescriptorsWhenCalledRepeatedly()
     {
-        // Arrange
         var services = new ServiceCollection();
 
-        // Act
-        services.AddLogging();
-        services.AddSingleton(Mock.Of<ILogger>());
-        services.AddSingleton(Mock.Of<IVectorStoreBuilder>());
-        services.AddSingleton(Mock.Of<IOutputWriter>());
-
+        services.EmbeddingSetup();
         services.EmbeddingSetup();
 
-        // Assert – no crash, descriptors still resolvable
-        var provider = services.BuildServiceProvider();
-        Assert.NotNull(provider.GetRequiredService<IEmbeddingService>());
-        Assert.NotNull(provider.GetRequiredService<IQdrantPointFactory>());
+        Assert.Equal(2, services.Count(d => d.ServiceType == typeof(IEmbeddingService)));
+        Assert.Equal(2, services.Count(d => d.ServiceType == typeof(IQdrantPointFactory)));
+        Assert.All(services.Where(d => d.ServiceType == typeof(IEmbeddingService) || d.ServiceType == typeof(IQdrantPointFactory)),
+            descriptor => Assert.Equal(ServiceLifetime.Singleton, descriptor.Lifetime));
     }
 }

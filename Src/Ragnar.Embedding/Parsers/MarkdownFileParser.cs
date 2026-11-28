@@ -1,13 +1,11 @@
 ﻿namespace Ragnar.Embedding.Parsers;
 
 #pragma warning disable SKEXP0050
-/// <summary>
-/// ParseAsync file processing.
-/// </summary>
-/// <param name="configWrapper">Wrapped configuration objects.</param>
+/// <summary>ParseAsync file processing.</summary>
+/// <param name="configWrapper">Wrapped configuration objects providing settings.</param>
 public sealed class MarkdownFileParser(
     IOptions<RagnarConfig> configWrapper,
-    Microsoft.Extensions.Logging.ILogger logger) : BaseFileParser(logger, [".md", "*.*"])
+    ILogger logger) : BaseFileParser(logger, [".md", "*.*"])
 {
     /// <summary>Gets the resolved embedding configuration for batch and dimension settings.</summary>
     /// <example><![CDATA[// Read-only internal accessor for embedding options.]]></example>
@@ -24,6 +22,10 @@ public sealed class MarkdownFileParser(
     {
         cancellationToken.ThrowIfCancellationRequested();
         var fileContent = await ReadFileAsync(filePath, cancellationToken).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(fileContent))
+        {
+            return [];
+        }
 
         var chunks = SplitIntoParagraphs(filePath, fileContent.AsMemory(),
             Convert.ToInt32(EmbeddingOption.Dimension), 50);

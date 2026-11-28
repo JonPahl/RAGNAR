@@ -26,6 +26,7 @@ public class QuestionTableStage(IOutputWriter writer)
     public async Task ExecuteAsync(QuestionPipelineContext context, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        Guard.Against.Null(context);
 
         var table = new Table()
             .Expand()
@@ -34,7 +35,7 @@ public class QuestionTableStage(IOutputWriter writer)
             .RoundedBorder()
             .AddColumns("#", "Category", "Text");
 
-        foreach (var row in context.Questions.Select((f, i) => new[] { (i + 1).ToString(), f.Category.ToString(), f.Text }))
+        foreach (var row in context.Questions.Select((f, i) => new[] { (i + 1).ToString(General.Culture), f.Category.ToString(), f.Text }))
         {
             table.AddRow(row);
         }

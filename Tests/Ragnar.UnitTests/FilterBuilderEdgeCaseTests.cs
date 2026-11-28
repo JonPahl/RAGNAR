@@ -76,7 +76,12 @@ public class FilterBuilderEdgeCaseTests
         Assert.False(_sut.IsEmpty);
 
         var filter = _sut.Build();
-        Assert.Equal(3, filter.Must.Count);   // A, C, D
-        Assert.Equal(2, filter.MustNot.Count); // B, E
+        Assert.Equal(2, filter.Must.Count);   // A, C
+        Assert.Equal(3, filter.MustNot.Count); // B, D, E
+        Assert.Equal("A", filter.Must[0].Field.Key);
+        Assert.Equal(1.0, filter.Must[1].Field.Range.Gte);
+        Assert.Equal(100.0, filter.Must[1].Field.Range.Lte);
+        Assert.Equal("D", filter.MustNot[1].Field.Key);
+        Assert.Equal(new[] { "X", "Y" }, filter.MustNot[1].Field.Match.ExceptKeywords.Strings);
     }
 }

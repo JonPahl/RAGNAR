@@ -82,7 +82,7 @@ public sealed class QdrantFilterBuilder
         var list = keywords as IReadOnlyCollection<string> ?? [.. keywords];
         if (list.Count == 0) return this;
 
-        _must.Add(new Condition
+        _mustNot.Add(new Condition
         {
             Field = new FieldCondition
             {
@@ -171,7 +171,7 @@ public sealed class QdrantFilterBuilder
         GuardField(field);
         var list = keywords as IReadOnlyCollection<string> ?? [.. keywords];
         if (list.Count == 0) return this;
-        _must.Add(new Condition
+        _mustNot.Add(new Condition
         {
             Field = new FieldCondition
             {

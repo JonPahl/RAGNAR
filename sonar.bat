@@ -5,7 +5,7 @@ set SONAR_HOST=http://localhost:9000
 set SONAR_TOKEN=sqp_a5d79b6d9096b06d6314b141723ee378b57fc208
 
 echo [1/4] Starting SonarScanner...
-dotnet sonarscanner begin /k:"%PROJECT_NAME%" /d:sonar.host.url="%SONAR_HOST%"   /d:sonar.token="%SONAR_TOKEN%" /d:sonar.exclusions="**/bin/**,  **/obj/**" /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml"
+dotnet sonarscanner begin /k:"%PROJECT_NAME%" /d:sonar.verbose=true /d:sonar.host.url="%SONAR_HOST%" /d:sonar.token="%SONAR_TOKEN%" /d:sonar.exclusions="**/bin/**, **/obj/**, **/.vs/** " /d:sonar.coverage.exclusions="**/bin/**/*.html, **/obj/**, **/*Tests/** " /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml"
 
 if %errorlevel% neq 0 exit /b %errorlevel%
 

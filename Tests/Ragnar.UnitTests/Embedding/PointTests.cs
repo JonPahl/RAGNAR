@@ -7,7 +7,7 @@ public sealed class PointTests
     public void FromFilePathAndIndexThrowsWhenPathIsNull()
     {
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => Point.FromFilePathAndIndex(default!, "5".AsSpan()));
+        Assert.Throws<ArgumentException>(() => Point.FromFilePathAndIndex(default, "5".AsSpan()));
     }
 
     [Fact]
@@ -37,8 +37,7 @@ public sealed class PointTests
     [Fact]
     public void FromFilePathAndIndexThrowsWhenIndexIsNull()
     {
-        const string? index = null;
-        Assert.Throws<ArgumentException>(() => Point.FromFilePathAndIndex("test.cs".AsSpan(), index!.AsSpan()));
+        Assert.Throws<ArgumentException>(() => Point.FromFilePathAndIndex("test.cs".AsSpan(), default));
     }
 
     [Fact]

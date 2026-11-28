@@ -30,5 +30,6 @@ public interface IFileFingerprintStore
     /// <example><![CDATA[await store.RemoveAsync("src/Deleted.cs", ct);]]></example>
     Task RemoveAsync(string filePath, CancellationToken cancellationToken);
 
+    /// <summary>Flushes pending memory changes to the persistence medium.</summary>
     Task FlushAsync(CancellationToken cancellationToken);
 }

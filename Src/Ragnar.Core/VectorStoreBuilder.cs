@@ -18,9 +18,6 @@ public sealed class VectorStoreBuilder(
 
     public ulong Dimension { get; init; } =
     options.Value.EmbeddingOptions.Dimension;
-
-    // ── All chainable methods return IVectorStoreBuilder ───────────────
-
     public async Task<IVectorStoreBuilder> EnsureExistsAsync(CancellationToken ct)
     {
         _exists = await _qdrant.CollectionExistsAsync(VectorStoreName, ct).ConfigureAwait(false);
@@ -46,16 +43,33 @@ public sealed class VectorStoreBuilder(
 
     public async Task<IVectorStoreBuilder> MakeIndexAsync(
         string indexName,
-        PayloadSchemaType schemaType, CancellationToken cancellationToken)
+        PayloadSchemaType schemaType,
+        CancellationToken cancellationToken)
     {
-        await _qdrant.CreatePayloadIndexAsync(
-                VectorStoreName, indexName, schemaType, cancellationToken: cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        Guard.Against.NullOrEmpty(indexName);
+        Guard.Against.Null(schemaType);
+
+        var collectionInfo = await _qdrant
+            .GetCollectionInfoAsync(VectorStoreName, cancellationToken)
+            .ConfigureAwait(false);
+
+        var indexExists = collectionInfo.PayloadSchema.ContainsKey(indexName);
+
+        if (!indexExists)
+        {
+            await _qdrant.CreatePayloadIndexAsync(
+                    VectorStoreName, indexName, schemaType, cancellationToken: cancellationToken)
+                .ConfigureAwait(false);
+        }
         return this;
     }
 
     public async Task<IVectorStoreBuilder> MakeIndexesAsync(
         IEnumerable<(string Field, PayloadSchemaType Schema)> indexes, CancellationToken ct)
     {
+        ct.ThrowIfCancellationRequested();
+
         foreach (var (field, schema) in indexes)
             await MakeIndexAsync(field, schema, ct).ConfigureAwait(false);
         return this;
@@ -89,10 +103,4 @@ public sealed class VectorStoreBuilder(
 
         return exists;
     }
-
-    public Task<IVectorStoreBuilder> ExistsAsync(CancellationToken cancellationToken)
-    {
-        throw new NotImplementedException();
-    }
 }
-
