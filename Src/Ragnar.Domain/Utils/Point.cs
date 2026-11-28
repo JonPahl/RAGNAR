@@ -1,6 +1,4 @@
-﻿using System.Security.Cryptography;
-
-namespace Ragnar.Domain.Utils;
+﻿namespace Ragnar.Domain.Utils;
 
 /// <summary>
 /// Provides deterministic ID generation for vector store points.
@@ -17,30 +15,15 @@ public static class Point
         in ReadOnlySpan<char> path,
         in ReadOnlySpan<char> index)
     {
-        try
-        {
-            if (index.IsEmpty || index.IsWhiteSpace())
-                throw new ArgumentException("Index cannot be null or whitespace.", nameof(index));
+        if (path.IsEmpty || path.IsWhiteSpace())
+            throw new ArgumentException("Path cannot be null or whitespace.", nameof(path));
+        if (index.IsEmpty || index.IsWhiteSpace())
+            throw new ArgumentException("Index cannot be null or whitespace.", nameof(index));
 
-            var normalizedPath = Path.GetFullPath(path.ToString())
-                .AsSpan()
-                .TrimEnd(Path.DirectorySeparatorChar);
-            var combined = $"{normalizedPath}_{index}";
+        var normalizedPath = Path.GetFullPath(path.ToString()).AsSpan();
+        var combined = $"{normalizedPath}_{index}";
+        var hash = MD5.HashData(Encoding.UTF8.GetBytes(combined));
 
-            var hash = MD5.HashData(Encoding.UTF8.GetBytes(combined));
-
-            Guid deterministicGuid = new(hash);
-            return new PointId(deterministicGuid);
-        }
-        catch (Exception ex)
-        {
-            var newGuid = Guid.NewGuid();
-            return new PointId(newGuid);
-        }
-
-        //var d = b.GetHashCode();
-        //var x = Guid.Parse(b);
-        //return new PointId(x);
-        //return FNV1a.Hash64(Encoding.UTF8.GetBytes(combined));
+        return new PointId(new Guid(hash));
     }
 }

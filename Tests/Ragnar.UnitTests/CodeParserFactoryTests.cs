@@ -2,12 +2,12 @@
 
 public class CodeParserFactoryTests
 {
-    private readonly Mock<Microsoft.Extensions.Logging.ILogger> _loggerMock;
+    private readonly Mock<ILogger> _loggerMock;
     private readonly Mock<IOptions<RagnarConfig>> _optionsMock;
 
     public CodeParserFactoryTests()
     {
-        _loggerMock = new Mock<Microsoft.Extensions.Logging.ILogger>();
+        _loggerMock = new Mock<ILogger>();
         _optionsMock = new Mock<IOptions<RagnarConfig>>();
         _optionsMock.Setup(o => o.Value).Returns(new RagnarConfig
         {
@@ -42,13 +42,25 @@ public class CodeParserFactoryTests
     public async Task ParseAsyncShouldFallBackToMarkdownParserForUnknownExtension()
     {
         // Arrange
+        var file = Path.Combine(Path.GetTempPath(), $"unknown_{Guid.NewGuid():N}.xyz");
+        const string content = "Fallback parser content with a meaningful sentence.";
+        await File.WriteAllTextAsync(file, content, TestContext.Current.CancellationToken);
         var factory = new CodeParserFactory(_loggerMock.Object, _optionsMock.Object, []);
 
-        // Act
-        var result = await factory.ParseAsync("unknown.xyz", CancellationToken.None);
+        try
+        {
+            // Act
+            var result = (await factory.ParseAsync(file, CancellationToken.None)).ToList();
 
-        // Assert
-        Assert.NotNull(result);
+            // Assert
+            var document = Assert.Single(result);
+            Assert.Equal(file, document.FileName);
+            Assert.Contains(content, document.Code, StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(file);
+        }
     }
 
     [Fact]

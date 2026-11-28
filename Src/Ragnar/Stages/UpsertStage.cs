@@ -38,7 +38,7 @@ public sealed class UpsertStage(
     public bool ShouldRun(EmbeddingContext context)
     {
         Guard.Against.Null(context);
-        return context.Documents.Any();
+        return context.Documents.Count != 0;
     }
 
     /// <summary>
@@ -56,7 +56,7 @@ public sealed class UpsertStage(
         var documents = context.Documents;
         if (documents.Count == 0)
         {
-            logger.LogInformation("No documents to upsert. Skipping.", General.Culture);
+            logger.LogInformation("No documents to upsert. Skipping.");
             return;
         }
 

@@ -1,6 +1,4 @@
-﻿using System.Collections.Concurrent;
-
-namespace Ragnar.Domain.Models;
+﻿namespace Ragnar.Domain.Models;
 
 /// <summary>Shared context that flows through the question-execution pipeline.</summary>
 /// <example><![CDATA[await runner.ExecuteAsync(new QuestionPipelineContext(), ct);]]></example>
@@ -19,14 +17,13 @@ public class QuestionPipelineContext
     /// <example><![CDATA[ctx.SetLoadedQuestions(loadedQuestions);]]></example>
     public void SetLoadedQuestions(IReadOnlyList<Question> questions) => _questions = questions;
 
-    /// <summary>Accumulated LLM responses keyed by question ID.</summary>
-    /// <returns>Dictionary of LLM answers keyed by question GUID.</returns>
-    /// <example><![CDATA[string a = ctx.Answers[[qid]];]]></example>
+    /// <summary>Gets accumulated LLM responses keyed by question GUID.</summary>
+    /// <returns>A thread-safe dictionary mapping question IDs to answer strings.</returns>
+    /// <example><![CDATA[string a = ctx.Answers[qid];]]></example>
     public ConcurrentDictionary<Guid, string> Answers { get; } = new();
 
-    /// <summary>Per-question wall-clock timings.</summary>
-    /// <returns>Dictionary of per-question execution durations keyed by GUID.</returns>
-    /// <example><![CDATA[TimeSpan t = ctx.QuestionTimings[qid];]]>
-    /// </example>
+    /// <summary>Gets per-question wall-clock execution timings keyed by GUID.</summary>
+    /// <returns>A thread-safe dictionary mapping question IDs to their elapsed durations.</returns>
+    /// <example><![CDATA[TimeSpan t = ctx.QuestionTimings[qid];]]></example>
     public ConcurrentDictionary<Guid, TimeSpan> QuestionTimings { get; } = new();
 }

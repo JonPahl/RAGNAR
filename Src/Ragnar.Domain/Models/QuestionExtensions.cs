@@ -30,11 +30,11 @@ public static class QuestionExtensions
 
             foreach (var error in result.Errors)
             {
-                errors.Append(General.Culture, $"{error.PropertyName} \t ");
+                errors.Append($"{error.PropertyName} \t ");
                 errors.AppendLine(error.ErrorMessage);
             }
             if (!result.IsValid)
-                throw new FluentValidation.ValidationException(errors.ToString());
+                throw new ValidationException(errors.ToString());
 
             return question;
         }

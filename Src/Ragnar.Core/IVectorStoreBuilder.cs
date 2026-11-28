@@ -21,12 +21,6 @@ public interface IVectorStoreBuilder
     Task<bool> BuildAsync(IEnumerable<(string Field, PayloadSchemaType Schema)>? indexes = null,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Checks whether the target collection already exists in Qdrant.</summary>
-    /// <param name="cancellationToken">Token to cancel the existence check.</param>
-    /// <returns>The builder instance with state updated.</returns>
-    /// <example><![CDATA[await builder.ExistsAsync(ct);]]></example>
-    Task<IVectorStoreBuilder> ExistsAsync(CancellationToken cancellationToken);
-
     /// <summary>Creates the Qdrant collection with cosine distance metric.</summary>
     /// <param name="cancellationToken">Token to cancel the creation call.</param>
     /// <returns>The builder instance with IsExisting set to true.</returns>

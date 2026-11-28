@@ -35,7 +35,7 @@ public static partial class RagPipelineHostBuilder
             .UseSerilog((ctx, cfg) => cfg.ReadFrom.Configuration(ctx.Configuration))
             .ConfigureServices((ctx, services) =>
             {
-                services.AddSingleton<ILogger>(sp =>
+                services.AddSingleton(sp =>
                 {
                     return sp.GetRequiredService<ILoggerFactory>()
                     .CreateLogger("Ragnar");
@@ -56,7 +56,7 @@ public static partial class RagPipelineHostBuilder
             });
     }
 
-    private static void AddCoreServices(this IServiceCollection s)
+    public static void AddCoreServices(this IServiceCollection s)
     {
         s.AddKeyedSingleton<IChatPromptProvider, PromptTemplateProvider>("Common");
         s.AddKeyedSingleton<IChatPromptProvider, SummarizePromptProvider>("Summary");
@@ -68,6 +68,8 @@ public static partial class RagPipelineHostBuilder
         s.AddSingleton<IOutputWriter, AnsiConsoleOutputWriter>();
         s.AddSingleton<IClock, SystemClock>();
         s.AddSingleton<IWriter, FileWriter>();
+        s.AddTransient<IStreamingResponseWriter, StreamingResponseBuffer>();
+
         s.AddSingleton<IPathResolver, PathResolver>();
         s.AddSingleton<IOutputFormatter, ResponseMarkdownFormatter>();
         s.AddSingleton<IFileDiscoveryService, FileDiscoveryService>();
@@ -80,7 +82,7 @@ public static partial class RagPipelineHostBuilder
     /// <param name="services">The service collection to configure.</param>
     /// <returns>The updated service collection for chaining.</returns>
     /// <example><![CDATA[builder.Services.AddInfrastructure();]]></example>
-    private static void AddInfrastructure(this IServiceCollection services)
+    public static void AddInfrastructure(this IServiceCollection services)
     {
         services.AddSingleton<IQdrantClient>(sp =>
         {
@@ -99,7 +101,7 @@ public static partial class RagPipelineHostBuilder
     /// <param name="services">The service collection to configure.</param>
     /// <returns>The updated service collection for chaining.</returns>
     /// <example><![CDATA[builder.Services.AddEmbeddingPipeline();]]></example>
-    private static void AddEmbeddingPipeline(this IServiceCollection services)
+    public static void AddEmbeddingPipeline(this IServiceCollection services)
     {
         services.AddSingleton<IFileFingerprintStore, JsonFileFingerprintStore>();
         services.AddSingleton(sp =>
@@ -124,16 +126,16 @@ public static partial class RagPipelineHostBuilder
     /// <param name="services">The service collection to configure.</param>
     /// <returns>The updated service collection for chaining.</returns>
     /// <example><![CDATA[builder.Services.AddQuestionPipeline();]]></example>
-    private static void AddQuestionPipeline(this IServiceCollection s)
+    public static void AddQuestionPipeline(this IServiceCollection services)
     {
-        s.AddSingleton<IContextRetriever, ContextRetriever>();
-        s.AddSingleton<IQuestionSource, CsvQuestionSource>();
-        s.AddSingleton<IQuestionSourceBuilder, QuestionAggregator>();
-        s.AddSingleton<IQuestionCatalogLoader, DefaultQuestionCatalogLoader>();
-        s.AddSingleton<IConfigurationLoader, FileConfigLoader>();
-        s.AddSingleton<IRecordParser<QuestionRecord>, CsvRecordParser>();
-        s.AddSingleton<IQuestionBuilder, QuestionBuilder>();
-        s.AddSingleton<IRagOrchestrator, RagOrchestrator>();
-        s.AddSingleton(new QuestionPipelineContext());
+        services.AddSingleton<IContextRetriever, ContextRetriever>();
+        services.AddSingleton<IQuestionSource, CsvQuestionSource>();
+        services.AddSingleton<IQuestionSourceBuilder, QuestionAggregator>();
+        services.AddSingleton<IQuestionCatalogLoader, DefaultQuestionCatalogLoader>();
+        services.AddSingleton<IConfigurationLoader, FileConfigLoader>();
+        services.AddSingleton<IRecordParser<QuestionRecord>, CsvRecordParser>();
+        services.AddSingleton<IQuestionBuilder, QuestionBuilder>();
+        services.AddSingleton<IRagOrchestrator, RagOrchestrator>();
+        services.AddSingleton(new QuestionPipelineContext());
     }
 }

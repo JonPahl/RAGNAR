@@ -41,8 +41,6 @@ public class JsonFileFingerprintStoreTests : IDisposable
     public void Dispose()
     {
         if (Directory.Exists(_tempDir)) Directory.Delete(_tempDir, recursive: true);
-        //_loggerMock.Dispose();
-        //_optionsMock.Dispose();
     }
 
     [Fact]
@@ -54,6 +52,8 @@ public class JsonFileFingerprintStoreTests : IDisposable
         // Assert
         var fpPath = Path.Combine(_tempDir, "fingerprints.json");
         Assert.True(File.Exists(fpPath));
+        var stored = await File.ReadAllTextAsync(fpPath, TestContext.Current.CancellationToken);
+        Assert.Empty(System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(stored)!);
     }
 
     [Fact]

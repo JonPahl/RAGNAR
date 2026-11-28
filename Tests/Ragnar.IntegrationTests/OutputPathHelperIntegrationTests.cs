@@ -42,7 +42,7 @@ public class OutputPathHelperIntegrationTests : IDisposable
     public void GetResponseDirectoryWithEmptyFoldersShouldUseBaseDir()
     {
         // Act
-        var dir = new string[0].GetResponseDirectory(_root);
+        var dir = Array.Empty<string>().GetResponseDirectory(_root);
 
         // Assert
         Assert.Equal(Path.Combine(_root, DomainDefaults.ResponseDir), dir);

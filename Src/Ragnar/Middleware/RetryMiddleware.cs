@@ -1,24 +1,16 @@
 ﻿namespace Ragnar.Middleware;
 
-/// <summary>
-/// Wraps stage execution in a Polly retry policy and records the final
-/// attempt count into <see cref="StageMetric.RetryCount"/>.
-/// </summary>
+/// <summary> Wraps stage execution in a Polly retry policy and records the final attempt count into <see cref="StageMetric.RetryCount"/>. </summary>
 /// <param name="logger">The logger used to record retry attempts.</param>
 public sealed class RetryMiddleware(ILogger logger)
 {
-    /// <summary>
-    /// Executes the next middleware or stage using the current stage's retry policy, if configured.
-    /// </summary>
+    /// <summary> Executes the next middleware or stage using the current stage's retry policy, if configured. </summary>
     /// <typeparam name="TContext">The type of context carried by the pipeline.</typeparam>
     /// <param name="context">The context and stage metadata for the current execution.</param>
     /// <param name="next">The next middleware or stage delegate to execute.</param>
     /// <param name="cancellationToken">The token used to cancel retry processing.</param>
     /// <returns>A task that completes when the execution succeeds or its retry policy ends.</returns>
-    /// <remarks>
-    /// When a retry policy is configured, the metric records the total number of attempts,
-    /// including the initial attempt.
-    /// </remarks>
+    /// <remarks> When a retry policy is configured, the metric records the total number of attempts, including the initial attempt. </remarks>
     public async Task Invoke<TContext>(
         StageExecutionContext<TContext> context,
         Func<Task> next,

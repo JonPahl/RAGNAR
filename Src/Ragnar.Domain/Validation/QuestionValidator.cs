@@ -5,7 +5,7 @@
 /// </summary>
 /// <example><![CDATA[[var v = new QuestionValidator(); var res = v.Validate(question);]]></example>
 public sealed class QuestionValidator
-    : AbstractValidator<Models.Question>
+    : AbstractValidator<Question>
 {
     /// <summary>Initializes validation rules for the Question model.</summary>
     /// <example><![CDATA[var v = new QuestionValidator();]]></example>

@@ -5,14 +5,17 @@
 /// </summary>
 public class OllamaClientBuilderIntegrationTests
 {
+    private OllamaChatClientBuilder _builder;
+    public OllamaClientBuilderIntegrationTests()
+    {
+        _builder = new OllamaChatClientBuilder();
+    }
+
     [Fact]
     public void ForServiceShouldReturnConfiguredBuilder()
     {
-        // Arrange
-        var builder = new OllamaChatClientBuilder();
-
         // Act
-        var configured = builder.ForService(OllamaServiceType.Ollama);
+        var configured = _builder.ForService(OllamaServiceType.Ollama);
 
         // Assert
         Assert.NotNull(configured);
@@ -21,11 +24,8 @@ public class OllamaClientBuilderIntegrationTests
     [Fact]
     public void ForServiceEmbeddingShouldSetCorrectType()
     {
-        // Arrange
-        var builder = new OllamaChatClientBuilder();
-
         // Act
-        var configured = builder.ForService(OllamaServiceType.Embedding);
+        var configured = _builder.ForService(OllamaServiceType.Embedding);
 
         // Assert
         Assert.NotNull(configured);
@@ -34,12 +34,9 @@ public class OllamaClientBuilderIntegrationTests
     [Fact]
     public void BuilderShouldBeReusable()
     {
-        // Arrange
-        var builder = new OllamaChatClientBuilder();
-
         // Act
-        var a = builder.ForService(OllamaServiceType.Ollama);
-        var b = builder.ForService(OllamaServiceType.Embedding);
+        var a = _builder.ForService(OllamaServiceType.Ollama);
+        var b = _builder.ForService(OllamaServiceType.Embedding);
 
         // Assert
         Assert.NotNull(a);

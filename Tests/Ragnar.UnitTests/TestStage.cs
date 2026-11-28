@@ -9,5 +9,5 @@ public sealed class TestStage(
     public string Name { get; } = name;
     public AsyncRetryPolicy? RetryPolicy { get; } = retryPolicy;
     public bool ShouldRun(PipelineTestContext context) => shouldRun;
-    public Task ExecuteAsync(PipelineTestContext context, CancellationToken ct) => action(context);
+    public Task ExecuteAsync(PipelineTestContext context, CancellationToken cancellationToken) => action(context);
 }

@@ -10,12 +10,14 @@
 public sealed class QuestionLoadStage(
     IQuestionSource questionSource,
     IQuestionSourceBuilder questionBuilder,
-    Microsoft.Extensions.Logging.ILogger logger)
+    ILogger logger)
     : IPipelineStage<QuestionPipelineContext>
 {
     /// <summary>Human-readable name shown in progress output.</summary>
     public string Name => "Loading questions…";
 
+    /// <summary>Gets the retry policy for this stage. Always null.</summary>
+    /// <value>Always null; no retries configured for loading.</value>
     public AsyncRetryPolicy? RetryPolicy => null;
 
     /// <summary>This stage always runs – there is nothing to skip it for.</summary>

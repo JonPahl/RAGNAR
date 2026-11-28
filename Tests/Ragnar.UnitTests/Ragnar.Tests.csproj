@@ -64,6 +64,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.Qdrant" Version="1.74.0-preview" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="OllamaSharp" Version="5.5.2" />
@@ -108,6 +109,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="TestHelper\" />
     <Folder Include="Output\" />
   </ItemGroup>
 

@@ -1,8 +1,10 @@
-﻿namespace Ragnar.Tests.VectorStore;
+﻿// Ignore Spelling: Upsert
+
+namespace Ragnar.Tests.VectorStore;
 
 public class VectorStoreRepositoryTests
 {
-    private readonly Mock<Microsoft.Extensions.Logging.ILogger> _loggerMock = new();
+    private readonly Mock<ILogger> _loggerMock = new();
     private readonly Mock<IEmbeddingService> _embeddingMock;
     private readonly Mock<IQdrantClient> _qdrantMock;
     private readonly Mock<IQdrantPointFactory> _generatorMock;

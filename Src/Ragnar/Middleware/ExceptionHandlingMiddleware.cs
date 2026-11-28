@@ -1,5 +1,6 @@
 ﻿namespace Ragnar.Middleware;
 
+//<summary>Wraps stage execution to catch exceptions and log pipeline errors.</summary>
 public sealed class ExceptionHandlingMiddleware(ILogger logger)
 {
     public async Task Invoke<TContext>(
@@ -10,6 +11,9 @@ public sealed class ExceptionHandlingMiddleware(ILogger logger)
     {
         try
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            Guard.Against.Null(next);
+
             await next().ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

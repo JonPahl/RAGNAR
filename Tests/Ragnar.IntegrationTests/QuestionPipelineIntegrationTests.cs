@@ -3,14 +3,8 @@
 /// <summary>Integration tests for the question execution pipeline: load → filter → show → answer.</summary>
 public class QuestionPipelineIntegrationTests
 {
-    private readonly Mock<ILogger> _loggerMock;
-    private readonly Mock<IOutputWriter> _writerMock;
-
-    public QuestionPipelineIntegrationTests()
-    {
-        _loggerMock = new Mock<ILogger>();
-        _writerMock = new Mock<IOutputWriter>();
-    }
+    private readonly Mock<ILogger> _loggerMock = new();
+    private readonly Mock<IOutputWriter> _writerMock = new();
 
     #region Question Loading and Filtering
 
@@ -18,7 +12,16 @@ public class QuestionPipelineIntegrationTests
     public void QuestionFilterSelectorShouldReturnCorrectStrategyForXml()
     {
         // Arrange
-        var selector = new QuestionFilterSelector([]);
+        var strategyOne = new XmlCommentFilterStrategy(_loggerMock.Object);
+        var strategyTwo = new NoTestsFilterStrategy();
+
+        var strategies = new List<IFilterStrategy>
+        {
+            strategyOne,
+            strategyTwo,
+        };
+
+        var selector = new QuestionFilterSelector(strategies);
 
         // Act
         var filter = selector.FindFilter(QuestionCategory.XML, 50);
@@ -38,6 +41,46 @@ public class QuestionPipelineIntegrationTests
         var ex = Assert.Throws<NotSupportedException>(
             () => selector.FindFilter((QuestionCategory)999));
         Assert.Contains("999", ex.Message);
+    }
+
+    [Fact]
+    public void XmlCommentFilterShouldExposeXmlCategoryAndBuildExclusion()
+    {
+        var strategy = new XmlCommentFilterStrategy(_loggerMock.Object);
+
+        Assert.Equal(QuestionCategory.XML, strategy.SupportedCategory);
+
+        var filter = strategy.CreateFilter(10);
+
+        Assert.NotNull(filter.Must);
+        Assert.NotNull(filter.MustNot);
+        Assert.NotEmpty(filter.Must);
+        Assert.NotEmpty(filter.MustNot);
+    }
+
+    [Fact]
+    public void NoTestsFilterShouldExposeDiagramCategoryAndExcludeTesting()
+    {
+        var strategy = new NoTestsFilterStrategy();
+
+        Assert.Equal(QuestionCategory.Diagram, strategy.SupportedCategory);
+
+        var filter = strategy.CreateFilter(25);
+
+        Assert.NotNull(filter.MustNot);
+        Assert.NotEmpty(filter.MustNot);
+    }
+
+    [Fact]
+    public void QuestionFilterSelectorShouldRejectDuplicateSupportedCategories()
+    {
+        var first = new Mock<IFilterStrategy>();
+        first.Setup(s => s.SupportedCategory).Returns(QuestionCategory.XML);
+        var duplicate = new Mock<IFilterStrategy>();
+        duplicate.Setup(s => s.SupportedCategory).Returns(QuestionCategory.XML);
+
+        Assert.Throws<ArgumentException>(() =>
+            new QuestionFilterSelector([first.Object, duplicate.Object]));
     }
 
     [Fact]
@@ -138,7 +181,30 @@ public class QuestionPipelineIntegrationTests
         await stage.ExecuteAsync(ctx, CancellationToken.None);
 
         // Assert
-        _writerMock.Verify(w => w.WriteLine(It.IsAny<string>(), null), Times.AtLeastOnce);
+        _writerMock.Verify(w => w.Write(It.IsAny<IRenderable>()), Times.Once);
+        _writerMock.Verify(w => w.WriteLine(), Times.Once);
+    }
+
+    [Fact]
+    public void QuestionShowStageShouldExposeStageMetadata()
+    {
+        var stage = new QuestionTableStage(_writerMock.Object);
+
+        Assert.Equal("Show Questions Stage", stage.Name);
+        Assert.Null(stage.RetryPolicy);
+        Assert.True(stage.ShouldRun(new QuestionPipelineContext()));
+    }
+
+    [Fact]
+    public async Task QuestionShowStageShouldRenderEmptyQuestionSet()
+    {
+        var stage = new QuestionTableStage(_writerMock.Object);
+        var ctx = new QuestionPipelineContext();
+        ctx.SetLoadedQuestions([]);
+
+        await stage.ExecuteAsync(ctx, CancellationToken.None);
+
+        _writerMock.Verify(w => w.WriteLine(), Times.Once);
     }
 
     [Fact]

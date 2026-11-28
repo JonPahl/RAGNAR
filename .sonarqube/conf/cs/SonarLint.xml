@@ -25,6 +25,10 @@
       <Key>sonar.cs.roslyn.ignoreIssues</Key>
       <Value>false</Value>
     </Setting>
+    <Setting>
+      <Key>sonar.cs.xunit.reportsPaths</Key>
+      <Value>coverage.xml</Value>
+    </Setting>
   </Settings>
   <Rules>
     <Rule>

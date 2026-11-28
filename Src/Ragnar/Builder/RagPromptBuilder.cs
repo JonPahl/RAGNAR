@@ -1,18 +1,14 @@
 ﻿namespace Ragnar.Builder;
 
-/// <summary>
-/// Builds a structured Retrieval-Augmented Generation (RAG) prompt from a question and retrieved context.
-/// </summary>
+/// <summary>Builds a structured Retrieval-Augmented Generation (RAG) prompt from a question and retrieved context. </summary>
 public class RagPromptBuilder : IRagPromptBuilder
 {
-    /// <summary>
-    /// The text of the question being built.
-    /// </summary>
+    /// <summary>The text of the question being built.</summary>
     private string QuestionText { get; set; } = "";
 
-    /// <summary>
-    /// The retrieved context text to ground the answer.
-    /// </summary>
+    /// <summary>Gets or sets the retrieved context used to ground the AI model's response.</summary>
+    /// <returns>The source material string, defaulting to an empty string if unset.</returns>
+    /// <example><![CDATA[string c = builder.ContextText;]]></example>
     private string ContextText { get; set; } = "";
 
     /// <summary>Adds a question to the prompt builder, updating the internal state with the provided question's text.</summary>
@@ -21,7 +17,7 @@ public class RagPromptBuilder : IRagPromptBuilder
     public IRagPromptBuilder WithQuestion(Question question)
     {
         Guard.Against.Null(question);
-        Guard.Against.NullOrEmpty(question.Text);
+        Guard.Against.NullOrWhiteSpace(question.Text);
         QuestionText = question.Text;
         return this;
     }

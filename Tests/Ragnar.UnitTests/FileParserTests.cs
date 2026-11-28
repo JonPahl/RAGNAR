@@ -3,7 +3,7 @@
 public class FileParserTests
 {
     private readonly Mock<IOptions<RagnarConfig>> _configMock;
-    private readonly Mock<Microsoft.Extensions.Logging.ILogger> _loggerMock = new();
+    private readonly Mock<ILogger> _loggerMock = new();
     private readonly MarkdownFileParser _sut;
     private readonly RagnarConfig _config;
 
@@ -59,11 +59,14 @@ public class FileParserTests
 
         // Assert
         var docs = result.ToList();
-        Assert.NotEmpty(docs);
-        Assert.All(docs, d => Assert.Equal(tempFile, d.FileName));
-        Assert.All(docs, d => Assert.Equal("Summary", d.ElementType));
-        Assert.All(docs, d => Assert.Equal(string.Empty, d.Comment));
-        Assert.All(docs, d => Assert.Equal(0, d.CommentLength));
+        var doc = Assert.Single(docs);
+        Assert.Equal(tempFile, doc.FileName);
+        Assert.Equal("Summary", doc.ElementType);
+        Assert.Contains("Hello", doc.Code, StringComparison.Ordinal);
+        Assert.Contains("paragraph one", doc.Code, StringComparison.Ordinal);
+        Assert.Contains("paragraph two", doc.Code, StringComparison.Ordinal);
+        Assert.Empty(doc.Comment);
+        Assert.Equal(0, doc.CommentLength);
 
         // Cleanup
         File.Delete(tempFile);
@@ -81,7 +84,7 @@ public class FileParserTests
 
         // Assert
         var docs = result.ToList();
-        Assert.True(docs.Count <= 1);
+        Assert.Empty(docs);
 
         // Cleanup
         File.Delete(tempFile);

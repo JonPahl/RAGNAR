@@ -1,4 +1,4 @@
-﻿namespace Ragnar.Core.Options;
+﻿namespace Ragnar.Domain.Options;
 
 /// <summary>
 /// Immutable options controlling LLM generation parameters.

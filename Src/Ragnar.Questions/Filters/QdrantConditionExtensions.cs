@@ -1,5 +1,6 @@
 ﻿namespace Ragnar.Questions.Filters;
 
+/// <summary>Provides extension methods to simplify Qdrant condition construction.</summary>
 public static class QdrantConditionExtensions
 {
     public static Condition MatchKeyword(this Condition _, string field, string value) =>
@@ -26,5 +27,4 @@ public static class QdrantConditionExtensions
         if (lte is not null) r.Lte = lte.Value;
         return r;
     }
-
 }

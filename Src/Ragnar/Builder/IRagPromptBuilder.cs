@@ -1,9 +1,6 @@
 ﻿namespace Ragnar.Builder;
 
-/// <summary>
-/// Fluent builder for constructing Retrieval-Augmented Generation (RAG) prompts.
-/// Composes a question with retrieved context into a structured prompt string suitable for LLM consumption.
-/// </summary>
+/// <summary>Fluent builder for constructing Retrieval-Augmented Generation (RAG) prompts. Composes a question with retrieved context into a structured prompt string suitable for LLM consumption. </summary>
 public interface IRagPromptBuilder
 {
     /// <summary>Sets the user's question to be answered by the model.</summary>

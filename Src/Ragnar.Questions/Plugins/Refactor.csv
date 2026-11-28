@@ -26,9 +26,10 @@
 "0","Can the FileConfigLoader be extended to load questions from embedded resources or a remote config (e.g., Azure App Configuration)?", "ConfigLoader", Plugin
 "0","Please provide all the code needed to replace SQL server to use postgres instead.", "Sql",Refactor
 "1","Please provide all the code needed to replace csv question to sqllite database instead.", "Sql",Refactor
+"1","Based on the existing code how do I move csv question to use PostgresSQL? How do I move the fingerprinting locic to use PostgresSql. Provide a complete example on how to implement these change.", "OtherDb",Other
 "0","Add support to use Appsettings.json based Serilog to write to log files.", "Appsetting", Logging
 "1","Can you add logging to all methods in the project using Serilog?", "Logging", Logging
 "0","Can you consolidate all configuration settings into a single appsettings.json file and update the code to read from it?", "OneConfig",Refactor
 "0","Can you update the DbContext to replace existing SQL queries with EF Core LINQ?", "DbContext",Refactor
-"1","Can you recommend any features that should be added to this application? Please provide a detailed example on how to implement them?","Features",General
-"1","How how do I build a maui blazor application to run on Windows, Mac, and Linux? Please provide a detailed example on how to implement them?","Maui",General
+"1","Can you recommend any features that should be added to this application? Please provide a detailed example on how to implement them?","Features",Other
+"1","Build a winform application? Please provide a detailed example on how to implement each form?","WinForm",Other

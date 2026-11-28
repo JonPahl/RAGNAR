@@ -50,6 +50,7 @@ public sealed class JsonFileFingerprintStore(
         }
         else
         {
+            await File.WriteAllTextAsync(_filePath, "{}", cancellationToken).ConfigureAwait(false);
             logger.LogInformation("No existing fingerprint file at {Path}; starting fresh", _filePath);
         }
     }

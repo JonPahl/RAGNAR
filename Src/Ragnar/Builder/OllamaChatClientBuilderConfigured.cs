@@ -1,8 +1,7 @@
 ﻿namespace Ragnar.Builder;
 
-/// <summary>
-/// Configures the OllamaChatClientBuilder with specific settings.
-/// </summary>
+/// <summary> Configures the OllamaChatClientBuilder with specific settings. </summary>
+/// TODO: Rebuild this class to follow the builder pattern.
 public sealed class OllamaChatClientBuilderConfigured(OllamaClientOptions options)
 {
     /// <summary>

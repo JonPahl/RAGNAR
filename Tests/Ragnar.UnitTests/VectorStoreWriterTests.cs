@@ -1,4 +1,6 @@
-﻿namespace Ragnar.Tests;
+﻿// Ignore Spelling: Upsert
+
+namespace Ragnar.Tests;
 
 public sealed class VectorStoreWriterTests
 {
@@ -10,8 +12,22 @@ public sealed class VectorStoreWriterTests
 
     public VectorStoreWriterTests()
     {
-        var configOptions = Mock.Of<IOptions<RagnarConfig>>(sp => sp.Value.EmbeddingOptions.BatchSize == 2);
-        _sut = new(_loggerMock.Object, _embedMock.Object, _qdrantMock.Object, _pointGenMock.Object, configOptions);
+        var config = new RagnarConfig
+        {
+            ApplicationOptions = new() { SourceDirectory = Path.GetTempPath(), VectorStoreName = "TestStore" },
+            GenerationOptions = new(),
+            EmbeddingOptions = new()
+            {
+                Host = new Uri("http://localhost:6334"),
+                EmbeddingModel = "embedding-model",
+                Timeout = TimeSpan.FromSeconds(30),
+                Dimension = 3,
+                BatchSize = 2
+            },
+            OllamaOptions = new() { Host = new Uri("http://localhost:11434"), LlmModel = "chat-model", Timeout = TimeSpan.FromSeconds(30) },
+            FileLoadOptions = new()
+        };
+        _sut = new(_loggerMock.Object, _embedMock.Object, _qdrantMock.Object, _pointGenMock.Object, Microsoft.Extensions.Options.Options.Create(config));
     }
 
     [Fact]

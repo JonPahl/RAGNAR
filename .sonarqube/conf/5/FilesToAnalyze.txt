@@ -14,8 +14,6 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\EmbeddingSetupExtension.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\OutputPathHelper.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\PluginExtension.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\RagPipelineExtensions.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\StopwatchExtensions.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar\Extensions\StringExtensions.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Factory\IQuestionBuilder.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Factory\OllamaClientFactory.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Factory\QuestionBuilder.cs
@@ -27,6 +25,7 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\ProgressMiddleware.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\RetryMiddleware.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\StageExecutionContext.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\StageTimingMiddleware.cs
+C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\StructuredTelemetryMiddleware.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Middleware\ValidationMiddleware.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Ollama\OllamaChatService.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar\Ollama\OllamaGenerationService.cs

@@ -67,5 +67,18 @@ public sealed class CodeDocumentBuilder
     /// <returns>The completed <see cref="CodeDocument"/> instance.</returns>
     /// <example><![CDATA[var doc = builder.Build();]]>
     /// </example>
-    public CodeDocument Build() => _doc;
+    public CodeDocument Build()
+    {
+        Guard.Against.NullOrEmpty(_doc.FileName);
+        Guard.Against.NullOrEmpty(_doc.Code);
+        Guard.Against.NullOrEmpty(_doc.FileName);
+
+        return _doc;
+    }
+
+    public CodeDocumentBuilder FilePath(string v)
+    {
+        _doc.FilePath = v;
+        return this;
+    }
 }

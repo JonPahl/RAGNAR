@@ -9,8 +9,8 @@
 /// <param name="Category">QuestionCategory to group questions together. </param>
 public sealed record class Question(
     bool IsEnabled,
-    [NotNull] string Text,
-    [NotNull] string Filename,
+    [Required] string Text,
+    [Required] string Filename,
     QuestionCategory Category = QuestionCategory.Other,
     Filter? Filter = null)
 {

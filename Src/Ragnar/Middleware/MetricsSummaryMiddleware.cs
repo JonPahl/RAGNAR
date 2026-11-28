@@ -1,5 +1,6 @@
 ﻿namespace Ragnar.Middleware;
 
+///<summary>Logs a summary of pipeline metrics after the final stage completes.</summary>
 public sealed class MetricsSummaryMiddleware(ILogger<MetricsSummaryMiddleware> logger)
 {
     public async Task Invoke<TContext>(

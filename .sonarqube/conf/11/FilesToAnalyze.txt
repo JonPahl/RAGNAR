@@ -15,7 +15,7 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\DefaultQuestionCatalog
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\EnumConverter.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\FileConfigLoader.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\QuestionConfig.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\QuestionFactoryDelegate.cs
+C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\QuestionFactory.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Sources\QuestionRecord.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Plugins\FileQuestionProvider.dll
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Questions\Plugins\General.csv

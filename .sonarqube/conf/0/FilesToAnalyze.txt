@@ -7,7 +7,6 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\CodeDocument.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\CodeDocumentExtensions.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\EmbeddingContext.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\EmbeddingData.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\NotNullAttribute.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\Question.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\QuestionExtensions.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Domain\Models\QuestionPipelineContext.cs

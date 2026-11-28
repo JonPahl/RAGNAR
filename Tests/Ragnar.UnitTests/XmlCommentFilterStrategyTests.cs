@@ -2,12 +2,12 @@
 
 public class XmlCommentFilterStrategyTests
 {
-    private readonly Mock<Microsoft.Extensions.Logging.ILogger> _loggerMock;
+    private readonly Mock<ILogger> _loggerMock;
     private readonly XmlCommentFilterStrategy _sut;
 
     public XmlCommentFilterStrategyTests()
     {
-        _loggerMock = new Mock<Microsoft.Extensions.Logging.ILogger>();
+        _loggerMock = new Mock<ILogger>();
         _sut = new XmlCommentFilterStrategy(_loggerMock.Object);
     }
 

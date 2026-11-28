@@ -3,13 +3,8 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\ConsoleWriter\AnsiConsoleOutputWrit
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\ConsoleWriter\IOutputWriter.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\ConsoleWriter\StylesExtensions.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\GlobalUsings.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\IQuestionSource.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\IVectorStoreBuilder.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\Rendering\ConsoleTableBuilder.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\Rendering\ConsoleTableRenderer.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\Rendering\Decorators\LiveProgressDecorator .cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\Rendering\ITableBuilder.cs
-C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\Rendering\ITableRenderer.cs
+C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\StreamingResponseBuffer.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Core\VectorStoreBuilder.cs
 C:\Users\jp325\source\Ragnar\Ragnar.Plugins\DomainDefaults.cs
 C:\Users\jp325\source\Ragnar\Ragnar.Plugins\Utils\General.cs

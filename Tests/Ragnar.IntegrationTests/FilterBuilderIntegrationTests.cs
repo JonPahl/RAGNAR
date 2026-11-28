@@ -97,7 +97,8 @@ public class FilterBuilderIntegrationTests
     {
         // Arrange
         var logger = Mock.Of<ILogger>();
-        var selector = new QuestionFilterSelector([]);
+        var strategy = new XmlCommentFilterStrategy(logger);
+        var selector = new QuestionFilterSelector([strategy]);
 
         // Act
         var f1 = selector.FindFilter(QuestionCategory.XML, 10);
@@ -107,6 +108,7 @@ public class FilterBuilderIntegrationTests
         Assert.NotNull(f1);
         Assert.NotNull(f2);
         Assert.Equal(f1.Must?.Count, f2.Must?.Count);
+        Assert.Equal(f1.MustNot?.Count, f2.MustNot?.Count);
     }
 
     #endregion

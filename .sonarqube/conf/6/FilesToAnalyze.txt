@@ -1,10 +1,15 @@
 ﻿C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\CollectionInfoAndMetricIntegrationTests.cs
+C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\CSharp14FeatureTests.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\FilterBuilderIntegrationTests.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\GlobalUsings.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\OllamaClientBuilderIntegrationTests.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\OutputPathHelperIntegrationTests.cs
+C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\ParserAndFormatterIntegrationTests.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\PipelineIntegrationTests.cs
+C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\PipelineOrchestrationIntegrationTests.cs
 C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\QuestionPipelineIntegrationTests.cs
+C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\TestDomainExtensions.cs
+C:\Users\jp325\source\Ragnar\Tests\Ragnar.IntegrationTests\VectorStoreAndFingerprintIntegrationTests.cs
 C:\Users\jp325\source\Ragnar\Ragnar.Plugins\DomainDefaults.cs
 C:\Users\jp325\source\Ragnar\Ragnar.Plugins\Utils\General.cs
 C:\Users\jp325\source\Ragnar\Ragnar.Plugins\PromptFormatting.cs

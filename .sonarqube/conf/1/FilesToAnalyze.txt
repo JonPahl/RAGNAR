@@ -1,5 +1,6 @@
 ﻿C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Contracts\IApplicationHeader.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Contracts\IResponseWriter.cs
+C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Contracts\IStreamingResponseWriter.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Embedding\IOllamaClientFactory.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Embedding\IQdrantPointFactory.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Embedding\IVectorSearchService.cs
@@ -13,6 +14,7 @@ C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IO\IOutputFormatter.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IO\IPathResolver.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IO\IWriter.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IPipelineStage.cs
+C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IQuestionSource.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IRagOrchestrator.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\IVectorSetup.cs
 C:\Users\jp325\source\Ragnar\Src\Ragnar.Abstractions\Rendering\IChatPromptProvider.cs

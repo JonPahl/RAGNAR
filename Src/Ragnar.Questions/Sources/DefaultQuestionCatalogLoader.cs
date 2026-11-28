@@ -30,7 +30,7 @@ public class DefaultQuestionCatalogLoader(ILogger logger, IOutputWriter writer)
 
         var questions = LoadBuiltInQuestions();
 
-        if (categories is null && categories.Count == 0)
+        if (categories?.Count == 0)
         {
             return [.. questions.Where(x => x.IsEnabled)];
         }
@@ -73,7 +73,7 @@ public class DefaultQuestionCatalogLoader(ILogger logger, IOutputWriter writer)
         return
         [
             new Question(false, "Generate concise XML comments (Summary, Param, Remarks, Example wrapped in <![CDATA[ ]]>, Return) only for undocumented class, interface or public methods. Keep under 120 characters each. Please provide an example for each class and method, When writing the summary focus on what the method does, including the filename and method name, before the new or updated XML comments.", "XML", QuestionCategory.XML),
-            //Question.IsActive("Please recommend improved class, method, and variable names to make this application easier to understand.", "Rename", QuestionCategory.Refactor),
+            Question.IsActive("Please recommend improved class, method, and variable names to make this application easier to understand.", "Rename", QuestionCategory.Refactor),
         ];
     }
 }

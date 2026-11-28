@@ -8,10 +8,10 @@
 /// <remarks>Clients are cached per OllamaServiceType to avoid repeated construction.</remarks>
 /// <example><![CDATA[var client = factory.GetClient(OllamaServiceType.Ollama);]]></example>
 public class OllamaClientFactory(
-    IHttpClientFactory httpClientFactory, IOptions<RagnarConfig> ragnarConfig)
+    IHttpClientFactory httpClientFactory,
+    IOptions<RagnarConfig> ragnarConfig)
     : IOllamaClientFactory
 {
-
     /// <summary>Caches resolved OllamaApiClient instances keyed by service type.</summary>
     /// <value>A ConcurrentDictionary mapping OllamaServiceType to OllamaApiClient.</value>
     /// <example><![CDATA[// Internal; populated via GetClient.]]></example>
